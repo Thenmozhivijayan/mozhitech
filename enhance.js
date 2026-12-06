@@ -28,8 +28,8 @@ nav.mt-scrolled .wrap{height:60px}
 /* hover + ambient motion */
 .ico{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .card:hover .ico,.plan:hover .ico{transform:scale(1.1) rotate(-6deg)}
-.mock{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.project:hover .mock{transform:translateY(-8px)}
+.mock{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:perspective(900px) rotateY(-6deg) rotateX(2deg)}
+.project:hover .mock{transform:perspective(900px) rotateY(0deg) rotateX(0deg) translateY(-8px)}
 .step{transition:border-color .3s}
 .step:hover{border-color:var(--gold2)}
 .marquee:hover .marquee-track{animation-play-state:paused}
