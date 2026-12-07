@@ -47,13 +47,13 @@ nav.mt-scrolled .wrap{height:60px}
 .mt-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .mt-burger.open span:nth-child(2){opacity:0}
 .mt-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mt-menu{position:absolute;left:0;right:0;top:100%;display:grid;gap:4px;padding:10px 16px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+.mt-menu{position:absolute;left:auto;right:0;top:100%;width:min(72vw,300px);display:grid;gap:4px;padding:10px 14px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-left:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translate(16px,-8px);transition:opacity .25s,transform .25s,visibility .25s}
 .mt-menu.open{opacity:1;visibility:visible;transform:none}
-.mt-menu a{padding:14px 12px;border-radius:12px;font-weight:600;color:var(--muted)}
+.mt-menu a{padding:14px 12px;border-radius:12px;font-weight:600;color:var(--muted);text-align:left}
 .mt-menu.open a{animation:mtIn .35s both}
 @keyframes mtIn{from{opacity:0;transform:translateY(-6px)}}
 .mt-menu a.active,.mt-menu a:hover{color:var(--gold);background:var(--gold-soft)}
-.mt-menu .mt-menu-cta{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1405;text-align:center;margin-top:6px}
+.mt-menu .mt-menu-cta{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1405;text-align:center;margin-top:6px;padding:10px 12px;font-size:.9rem}
 @media(max-width:860px){.mt-burger{display:grid}}
 @media(min-width:861px){.mt-menu{display:none}}
 
@@ -68,8 +68,8 @@ nav.mt-scrolled .wrap{height:60px}
   .card,.member,.plan{padding:26px 22px}
   .project .info{padding:22px}
   .project-links .btn{flex:1}
-  .contact-links a{white-space:nowrap;overflow-x:auto;font-size:.72rem;padding:12px 14px}
-  .contact-links svg{flex:none}
+  .contact-links a{white-space:nowrap;overflow-x:auto;font-size:.88rem;padding:12px 12px;gap:8px}
+  .contact-links svg{flex:none;width:16px;height:16px}
 }
 @media(max-width:400px){.logo{font-size:.95rem;gap:8px}.logo-mark{width:32px;height:32px}nav .wrap{gap:8px}}
 
