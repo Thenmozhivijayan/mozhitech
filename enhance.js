@@ -28,8 +28,8 @@ nav.mt-scrolled .wrap{height:60px}
 /* hover + ambient motion */
 .ico{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .card:hover .ico,.plan:hover .ico{transform:scale(1.1) rotate(-6deg)}
-.mock{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:perspective(900px) rotateY(-6deg) rotateX(2deg)}
-.project:hover .mock{transform:perspective(900px) rotateY(0deg) rotateX(0deg) translateY(-8px)}
+.mock{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.project:hover .mock{transform:translateY(-8px)}
 .step{transition:border-color .3s}
 .step:hover{border-color:var(--gold2)}
 .marquee:hover .marquee-track{animation-play-state:paused}
@@ -60,13 +60,15 @@ nav.mt-scrolled .wrap{height:60px}
 /* mobile layout fixes */
 @media(hover:none){.btn:hover,.card:hover,.project:hover,.phone:hover,.plan:hover{transform:none}}
 @media(max-width:560px){
-  .btn{min-height:46px}
-  .hero-btns .btn{width:100%}
+  .btn{min-height:44px}
+  .hero-btns{gap:10px;flex-wrap:nowrap}
+  .hero-btns .btn{flex:1 1 0;padding:10px 20px;font-size:.98rem;white-space:nowrap}
   .shot{height:220px;padding:22px 20px 0}
+  .shot img{object-fit:contain!important;background:var(--surface-solid)}
   .card,.member,.plan{padding:26px 22px}
   .project .info{padding:22px}
   .project-links .btn{flex:1}
-  .contact-links a{word-break:break-all;font-size:.9rem;padding:14px}
+  .contact-links a{white-space:nowrap;overflow-x:auto;font-size:.72rem;padding:12px 14px}
   .contact-links svg{flex:none}
 }
 @media(max-width:400px){.logo{font-size:.95rem;gap:8px}.logo-mark{width:32px;height:32px}nav .wrap{gap:8px}}
@@ -188,4 +190,26 @@ nav.mt-scrolled .wrap{height:60px}
     document.documentElement.classList.add('mt-theme');
     setTimeout(function () { document.documentElement.classList.remove('mt-theme'); }, 450);
   });
+
+  /* liquid glass: specular highlight follows cursor, cards tilt toward it */
+  if (!reduce) {
+    document.querySelectorAll('.spatial, .spatial-glow').forEach(function (el) {
+      var tilt = el.classList.contains('spatial');
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (px * 100) + '%');
+        el.style.setProperty('--my', (py * 100) + '%');
+        if (tilt) {
+          var rx = (0.5 - py) * 7;
+          var ry = (px - 0.5) * 7;
+          el.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+        }
+      });
+      el.addEventListener('mouseleave', function () {
+        if (tilt) el.style.transform = '';
+      });
+    });
+  }
 })();
