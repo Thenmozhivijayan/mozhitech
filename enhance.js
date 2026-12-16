@@ -67,7 +67,7 @@ nav.mt-scrolled .wrap{height:60px}
   .shot img{object-fit:contain!important;background:var(--surface-solid)}
   .card,.member,.plan{padding:26px 22px}
   .project .info{padding:22px}
-  .project-links .btn{flex:1}
+  .project-links .btn{flex:0 0 auto;min-height:auto;padding:7px 12px;font-size:.78rem}
   .contact-links a{white-space:nowrap;overflow-x:auto;font-size:.88rem;padding:12px 12px;gap:8px}
   .contact-links svg{flex:none;width:16px;height:16px}
 }
