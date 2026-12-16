@@ -63,7 +63,7 @@ nav.mt-scrolled .wrap{height:60px}
   .btn{min-height:44px}
   .hero-btns{gap:10px;flex-wrap:nowrap}
   .hero-btns .btn{flex:1 1 0;padding:10px 20px;font-size:.98rem;white-space:nowrap}
-  .shot{height:220px;padding:22px 20px 0}
+  .shot{padding:18px 18px 0}
   .shot img{object-fit:contain!important;background:var(--surface-solid)}
   .card,.member,.plan{padding:26px 22px}
   .project .info{padding:22px}
